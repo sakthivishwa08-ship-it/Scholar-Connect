@@ -5,4 +5,11 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
+api.interceptors.request.use(config => {
+  const stored = localStorage.getItem('scholar-demo-auth')
+  const auth = stored ? JSON.parse(stored) : null
+  if (auth?.email) config.headers['X-Demo-Email'] = auth.email
+  return config
+})
+
 export default api

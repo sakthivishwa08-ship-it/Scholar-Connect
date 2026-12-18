@@ -27,6 +27,29 @@ export function getProfileCompletion(profile) {
   return Math.round((filled / keys.length) * 100)
 }
 
+import api from './api'
+
+export async function fetchProfile() {
+  const response = await api.get('/students/profile')
+  if (!response.data) return null
+  return response.data
+}
+
+export async function fetchDocuments() {
+  const response = await api.get('/students/profile/documents')
+  return response.data || {}
+}
+
+export async function saveProfileToBackend(profile) {
+  const response = await api.put('/students/profile', profile)
+  return response.data
+}
+
+export async function saveDocumentsToBackend(documents) {
+  const response = await api.put('/students/profile/documents', documents)
+  return response.data
+}
+
 export function getInitials(name) {
   if (!name) return 'ST'
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase()

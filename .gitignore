@@ -6,7 +6,10 @@ dist/
 *.local
 
 # Java / Maven
+.tools/
 backend/target/
+backend/data/
+SCHOLAR-CONNECT/backend/data/
 target/
 
 # IDE and OS

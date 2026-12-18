@@ -1,10 +1,17 @@
 # Database
 
-This folder is reserved for the MySQL design used by Phase 2 and later.
+## Demo database
 
-Planned files:
-- `schema/01_create_database.sql` through `08_notifications.sql`
-- `seeds/sample_data.sql`
-- `migrations/` for versioned database changes
+The current backend uses a persistent local H2 database at `backend/data/scholar-connect` for immediate hackathon execution. JPA creates profile, scholarship, application, bookmark and eligibility entities through `ddl-auto=update`.
 
-No database implementation or credentials are included in Phase 1. Never store plaintext passwords, Aadhaar numbers, or banking credentials in this repository.
+## MySQL
+
+Use `application-mysql.properties` and set `DB_USERNAME` and `DB_PASSWORD`. The database should be named `scholar_connect`.
+
+Start MySQL mode with:
+
+```powershell
+mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+```
+
+Never store plaintext passwords, Aadhaar numbers, or complete banking credentials in seed data.

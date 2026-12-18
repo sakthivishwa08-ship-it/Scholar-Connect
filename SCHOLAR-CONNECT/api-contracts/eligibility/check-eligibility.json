@@ -1,0 +1,10 @@
+{
+  "endpoint": "/api/eligibility/check",
+  "method": "POST",
+  "authentication": true,
+  "role": "STUDENT",
+  "request": {"academicPercentage": 87.0, "annualFamilyIncome": 320000, "communityCategory": "OBC", "course": "B.Tech", "currentYear": 3, "state": "Tamil Nadu", "firstGraduate": true},
+  "validation": {"academicPercentage": "0-100", "annualFamilyIncome": "non-negative integer", "course": "required", "state": "required"},
+  "response": {"decision": "ELIGIBLE", "reasons": ["Academic score meets the minimum", "Family income is within the limit"], "matchingScholarshipIds": [1, 3, 4]},
+  "errors": [{"status": 400, "body": {"code": "VALIDATION_ERROR", "message": "Eligibility fields are invalid"}}, {"status": 403, "body": {"code": "FORBIDDEN", "message": "Student role required"}}]
+}

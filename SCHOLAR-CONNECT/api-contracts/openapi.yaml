@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Scholar Connect API
+  version: 0.1.0
+  description: Phase 1 API contract skeleton. Implementation begins in Phase 2.
+servers:
+  - url: http://localhost:8080/api
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate a student or administrator
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, minLength: 6}
+      responses:
+        '200': {description: Authenticated session or future JWT response}
+        '400': {description: Validation error}
+        '401': {description: Invalid credentials}
+  /students/profile:
+    get:
+      summary: Get the current student's profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200': {description: Student profile}
+        '403': {description: Student role required}
+  /scholarships:
+    get:
+      summary: List scholarships
+      security: []
+      parameters:
+        - {in: query, name: search, schema: {type: string}}
+        - {in: query, name: category, schema: {type: string}}
+      responses:
+        '200': {description: Scholarship list}
+  /eligibility/check:
+    post:
+      summary: Evaluate eligibility
+      security:
+        - bearerAuth: []
+      responses:
+        '200': {description: Eligibility decision}
+  /applications:
+    get:
+      summary: Get student applications
+      security:
+        - bearerAuth: []
+      responses:
+        '200': {description: Application list}
+  /admin/dashboard:
+    get:
+      summary: Get administrator dashboard metrics
+      security:
+        - bearerAuth: []
+      responses:
+        '200': {description: Dashboard metrics}
+        '403': {description: Administrator role required}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,10 @@
+{
+  "endpoint": "/api/auth/login",
+  "method": "POST",
+  "authentication": false,
+  "role": "Public",
+  "request": {"email": "student@example.com", "password": "********"},
+  "validation": {"email": "required, valid email", "password": "required, minimum 6 characters"},
+  "response": {"accessToken": "future-jwt-token", "role": "STUDENT", "expiresIn": 3600},
+  "errors": [{"status": 400, "body": {"code": "VALIDATION_ERROR", "message": "Invalid login fields"}}, {"status": 401, "body": {"code": "INVALID_CREDENTIALS", "message": "Email or password is incorrect"}}]
+}

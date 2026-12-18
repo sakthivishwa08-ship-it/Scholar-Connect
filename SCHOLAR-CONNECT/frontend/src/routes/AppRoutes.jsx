@@ -5,8 +5,9 @@ import AdminLayout from '../layouts/AdminLayout'
 import { ProtectedRoute } from './ProtectedRoute'
 import Home from '../pages/public/Home'
 import { LoginSelection, StudentLogin, StudentSignup, AdminLogin, ForgotPassword, ResetPassword } from '../pages/auth/AuthPages'
-import { StudentDashboard, Explore, Eligibility, Recommended, Applications, Tracking, Notifications, Help, Settings } from '../pages/student/StudentPages'
+import { StudentDashboard, Applications, Tracking, Notifications, Help, Settings } from '../pages/student/StudentPages'
 import Profile from '../pages/student/ProfilePage'
+import { BackendExplore as Explore, BackendEligibility as Eligibility, BackendRecommended as Recommended } from '../pages/student/ScholarshipBackendPages'
 import { AdminDashboard, ManageStudents, ManageScholarships, AddScholarship, ManageApplications, Criteria, Reports, AdminNotifications, AdminSettings } from '../pages/admin/AdminPages'
 
 export default function AppRoutes(){return <Routes>

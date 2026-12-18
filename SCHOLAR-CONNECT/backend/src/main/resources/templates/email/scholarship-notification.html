@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${subject}">Scholarship Notification</title>
+</head>
+<body style="margin:0;padding:0;background:#F7F5FD;font-family:'Segoe UI',Arial,sans-serif;color:#24213A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #ECEAF3;border-radius:10px;overflow:hidden;">
+          <tr>
+            <td style="background:#6C3BCE;padding:22px 28px;color:#FFFFFF;">
+              <h1 style="margin:0;font-size:20px;font-weight:700;">Scholar Connect</h1>
+              <p style="margin:4px 0 0;font-size:13px;opacity:0.9;" th:text="${bannerSubtitle}">Scholarship Alert</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 12px;font-size:15px;" th:text="${greeting}">Hello Student,</p>
+              <h2 style="margin:0 0 10px;font-size:19px;color:#24213A;" th:text="${scholarshipTitle}">Scholarship Title</h2>
+              <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#4B4663;" th:text="${scholarshipDescription}">Description</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FAF9FF;border:1px solid #ECEAF3;border-radius:8px;margin-bottom:18px;">
+                <tr>
+                  <td style="padding:14px 16px;font-size:14px;">
+                    <div style="margin-bottom:8px;">
+                      <strong th:text="${deadlineLabel}">Application Deadline:</strong>
+                      <span th:text="${deadlineValue}">TBD</span>
+                    </div>
+                    <div>
+                      <strong th:text="${eligibilityLabel}">Eligibility Summary:</strong>
+                      <span th:text="${eligibilitySummary}">Check official portal</span>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <div style="margin:20px 0;">
+                <a th:if="${officialWebsiteUrl != null}" th:href="${officialWebsiteUrl}" th:text="${officialWebsiteLabel}"
+                   style="display:inline-block;background:#FFFFFF;border:1px solid #6C3BCE;color:#6C3BCE;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:7px;margin-right:10px;margin-bottom:8px;">
+                  Visit Official Website
+                </a>
+                <a th:if="${applicationPortalUrl != null}" th:href="${applicationPortalUrl}" th:text="${applyPortalLabel}"
+                   style="display:inline-block;background:#6C3BCE;color:#FFFFFF;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:7px;margin-bottom:8px;">
+                  Visit Application Portal
+                </a>
+              </div>
+
+              <p style="margin:18px 0 0;font-size:12px;color:#77728A;line-height:1.5;" th:text="${footerNote}">
+                Always verify final eligibility and deadlines directly on the official scholarship provider's website.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

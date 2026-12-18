@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${subject}">Scholar Connect</title>
+</head>
+<body style="margin:0;padding:0;background:#F7F5FD;font-family:'Segoe UI',Arial,sans-serif;color:#24213A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #ECEAF3;border-radius:10px;overflow:hidden;">
+          <tr>
+            <td style="background:#6C3BCE;padding:22px 28px;color:#FFFFFF;">
+              <h1 style="margin:0;font-size:20px;font-weight:700;">Scholar Connect</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 14px;font-size:15px;" th:text="${greeting}">Hello,</p>
+              <p style="margin:0 0 18px;font-size:15px;line-height:1.6;" th:text="${introText}">Welcome to Scholar Connect.</p>
+              <div th:if="${actionUrl != null}" style="margin:24px 0;">
+                <a th:href="${actionUrl}" th:text="${actionLabel}"
+                   style="display:inline-block;background:#6C3BCE;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:7px;">
+                  Verify Email
+                </a>
+              </div>
+              <p style="margin:18px 0 0;font-size:13px;color:#77728A;line-height:1.5;" th:text="${footerNote}">
+                Please keep your profile updated for accurate scholarship matching.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

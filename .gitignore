@@ -2,15 +2,21 @@
 node_modules/
 dist/
 .env
+*.env
+!.env.example
 .env.local
 *.local
 
-# Java / Maven
+# Java / Maven / Runtime Uploads
 .tools/
 backend/target/
 backend/data/
+backend/uploads/
 SCHOLAR-CONNECT/backend/data/
+SCHOLAR-CONNECT/backend/uploads/
+uploads/
 target/
+database/local-mysql-data/
 
 # IDE and OS
 .vscode/
